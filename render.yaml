@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: dpdp-check
+    runtime: docker
+    plan: free
+    envVars:
+      - key: DPDP_FIRM_NAME
+        value: "Your Firm Name"
+      - key: DPDP_FIRM_CONTACT
+        value: ""
+      - key: DPDP_USER
+        generateValue: false
+      - key: DPDP_PASSWORD
+        generateValue: false
+    disk:
+      name: data
+      mountPath: /srv/data
+      sizeGB: 1
