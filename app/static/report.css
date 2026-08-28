@@ -1,0 +1,126 @@
+/* =====================================================================
+   DPDP Self-Check — report stylesheet
+   A4 portrait throughout. Deep ink navy, warm paper, clay accent.
+   Target 10 to 15 pages, so type is set a little larger and looser than
+   a legal memo: this is read by a business owner, once.
+   ===================================================================== */
+
+:root {
+  --ink:       #16202B;
+  --ink-mid:   #38455A;
+  --ink-soft:  #5C6675;
+  --paper:     #FFFFFF;
+  --warm:      #FAF7F2;
+  --sand:      #F1ECE3;
+  --clay:      #B5674A;
+  --clay-soft: #F7EBE4;
+  --rule:      #DED7CB;
+  --rule-soft: #EDE8DF;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans:  "Segoe UI", system-ui, "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+@page {
+  size: A4;
+  margin: 20mm 20mm 18mm;
+  @bottom-left  { content: string(doctitle); font-family: Arial, sans-serif; font-size: 7pt; color: #8A8578; }
+  @bottom-right { content: counter(page) " of " counter(pages); font-family: Arial, sans-serif; font-size: 7pt; color: #8A8578; }
+  @top-right    { content: string(confidentiality); font-family: Arial, sans-serif; font-size: 6.5pt; letter-spacing: .08em; text-transform: uppercase; color: #A8A296; }
+}
+@page :first { margin: 0; @bottom-left{content:none} @bottom-right{content:none} @top-right{content:none} }
+
+body { margin: 0; font-family: var(--sans); font-size: 10.5pt; line-height: 1.62; color: var(--ink); }
+p { margin: 0 0 .6em; }
+
+/* ---------- cover ---------- */
+.cover {
+  page-break-after: always; height: 297mm; position: relative;
+  background: var(--ink); color: #fff; padding: 32mm 22mm 18mm;
+}
+.cover .by { font-size: 8pt; letter-spacing: .18em; text-transform: uppercase; color: #92A0B4; }
+.cover .rule { width: 36mm; height: 3px; background: var(--clay); margin: 7mm 0 11mm; }
+.cover h1 { font-family: var(--serif); font-weight: 400; font-size: 29pt; line-height: 1.16; margin: 0 0 5mm; }
+.cover .sub { font-family: var(--serif); font-style: italic; font-size: 12.5pt; color: #B9C4D2; margin-bottom: 18mm; }
+.cover dl { border-top: 1px solid rgba(255,255,255,.25); padding-top: 6mm; margin: 0; }
+.cover dl div { display: flex; padding: 2.4mm 0; border-bottom: 1px solid rgba(255,255,255,.1); }
+.cover dt { width: 42mm; font-size: 7.5pt; letter-spacing: .05em; text-transform: uppercase; color: #92A0B4; padding-top: 1mm; }
+.cover dd { margin: 0; flex: 1; font-size: 10.5pt; }
+.cover .stamp {
+  position: absolute; left: 22mm; right: 22mm; bottom: 18mm;
+  border: 1px solid var(--clay); padding: 5mm; font-size: 8.5pt; line-height: 1.5; color: #D9DFE7;
+}
+.cover .stamp b { display: block; color: var(--clay); text-transform: uppercase; letter-spacing: .1em; font-size: 7.5pt; margin-bottom: 1.5mm; }
+.doctitle { string-set: doctitle content(); position: absolute; left: -9999px; }
+.confmark { string-set: confidentiality content(); position: absolute; left: -9999px; }
+
+/* ---------- sections ---------- */
+h2 { font-family: var(--serif); font-size: 17pt; font-weight: 600; color: var(--ink);
+     margin: 0 0 4mm; padding-bottom: 2.5mm; border-bottom: 2px solid var(--ink); page-break-after: avoid; }
+h2 .n { color: var(--clay); margin-right: 3.5mm; }
+h4 { font-family: var(--sans); font-size: 10pt; font-weight: 700; color: var(--ink); margin: 0 0 1.5mm; }
+.intro { color: var(--ink-soft); margin-bottom: 4mm; }
+.lead { font-family: var(--serif); font-size: 12pt; line-height: 1.5; margin: 4mm 0 5mm; }
+.pbreak { page-break-before: always; }
+section { margin-bottom: 8mm; }
+
+.verdict {
+  font-family: var(--serif); font-size: 19pt; color: var(--clay);
+  margin: 0 0 3mm; line-height: 1.2;
+}
+
+/* ---------- callouts ---------- */
+.keypoint { background: var(--ink); color: #fff; padding: 5mm 6mm; margin: 5mm 0 6mm; page-break-inside: avoid; }
+.keypoint h4 { color: #fff; font-family: var(--serif); font-size: 12.5pt; font-weight: 600; margin-bottom: 2.5mm; }
+.keypoint p { color: #DCE2EA; font-size: 9.8pt; }
+.keypoint .src { color: #7C8A9E; border: 0; padding: 0; margin-top: 2.5mm; }
+
+.box { border: 1px solid var(--clay); background: var(--clay-soft); padding: 5mm 6mm; margin: 4mm 0; page-break-inside: avoid; }
+.contact { border: 1px solid var(--rule); background: var(--warm); padding: 5mm 6mm; margin: 4mm 0; }
+
+/* ---------- lawful basis blocks ---------- */
+.basis { border: 1px solid var(--rule); margin-bottom: 5mm; page-break-inside: avoid; }
+.basis .what {
+  background: var(--sand); font-family: var(--serif); font-size: 12pt; font-weight: 600;
+  padding: 3mm 5mm; border-bottom: 1px solid var(--rule);
+}
+.basis.watch { border-color: var(--clay); }
+.basis.watch .what { background: var(--clay-soft); }
+.basis.alert { border: 2px solid var(--clay); }
+.basis.alert .what { background: var(--clay); color: #fff; }
+.basis .row { display: flex; gap: 5mm; padding: 3mm 5mm; border-bottom: 1px solid var(--rule-soft); }
+.basis .row:last-of-type { border-bottom: 0; }
+.basis .k { width: 42mm; font-size: 8pt; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-soft); font-weight: 700; padding-top: .6mm; }
+.basis .v { flex: 1; font-size: 9.8pt; }
+.basis .src { padding: 0 5mm 3mm; }
+
+/* ---------- notes and steps ---------- */
+.note { border-left: 3px solid var(--clay); padding: 0 0 0 5mm; margin-bottom: 6mm; page-break-inside: avoid; }
+.note h4 { font-family: var(--serif); font-size: 12pt; font-weight: 600; margin-bottom: 1.5mm; }
+
+.step { display: flex; gap: 5mm; margin-bottom: 5mm; page-break-inside: avoid; }
+.step .sn { font-family: var(--serif); font-size: 20pt; color: var(--clay); line-height: 1; width: 10mm; }
+.step .sb { flex: 1; }
+.step h4 { font-family: var(--serif); font-size: 12pt; font-weight: 600; }
+
+/* ---------- tables ---------- */
+table { width: 100%; border-collapse: collapse; font-size: 9.2pt; margin: 3mm 0 5mm; }
+thead { display: table-header-group; }
+th { background: var(--ink); color: #fff; text-align: left; padding: 2.2mm 3mm; font-size: 7.6pt; letter-spacing: .05em; text-transform: uppercase; }
+td { padding: 2.2mm 3mm; border-bottom: .5pt solid var(--rule-soft); vertical-align: top; }
+tbody tr:nth-child(even) td { background: var(--warm); }
+tr { page-break-inside: avoid; }
+
+.src { font-size: 7.8pt; color: var(--ink-soft); font-style: italic; margin: 2mm 0 0; }
+.grey { color: var(--ink-soft); }
+.tail { font-size: 8pt; color: var(--ink-soft); border-top: .5pt solid var(--rule); padding-top: 3mm; margin-top: 8mm; }
+.closing .box p { font-size: 9.5pt; }
+
+/* ---------- screen preview ---------- */
+@media screen {
+  body { background: #E9E4DA; padding: 24px 0; }
+  .sheet { max-width: 210mm; margin: 0 auto; background: #fff; padding: 20mm; box-shadow: 0 1px 10px rgba(0,0,0,.13); }
+  .cover { max-width: 210mm; margin: 0 auto 18px; height: auto; min-height: 250mm; box-shadow: 0 1px 10px rgba(0,0,0,.13); }
+}
+@media print { .sheet { padding: 0; } }

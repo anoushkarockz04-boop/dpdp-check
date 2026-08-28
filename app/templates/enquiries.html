@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Enquiries</title>
+<link rel="stylesheet" href="/static/site.css"></head>
+<body>
+<div class="masthead">Enquiries</div>
+<div class="wrap" style="max-width:1000px">
+<h1>Self-check submissions</h1>
+<p class="lede">Everyone who has completed the questionnaire.</p>
+{% if not subs %}<div class="card">Nothing yet.</div>{% else %}
+<table>
+  <thead><tr><th>Date</th><th>Organisation</th><th>Contact</th><th>Email</th><th>Sector</th><th>Uses</th><th></th></tr></thead>
+  <tbody>
+  {% for s in subs %}
+  <tr>
+    <td>{{ s.created_at[:10] }}</td>
+    <td><b>{{ s.org_name }}</b></td>
+    <td>{{ s.your_name }}</td>
+    <td>{{ s.email }}</td>
+    <td>{{ s.sector or "—" }}</td>
+    <td>{{ s.uses }}{% if s.flagged %} &middot; no route{% endif %}</td>
+    <td><a href="/report/{{ s.ref }}">Report</a></td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+</div>
+</body>
+</html>

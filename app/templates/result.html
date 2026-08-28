@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your report is ready</title>
+<link rel="stylesheet" href="/static/site.css">
+</head>
+<body>
+<div class="masthead">{{ firm_name }}</div>
+<div class="wrap">
+
+<div class="done">
+  <div class="tick">&#10003;</div>
+  <h1>Your report is ready</h1>
+  <p class="lede">{{ sub.org_name }} &middot; reference {{ sub.ref }}</p>
+  <p style="margin-top:1.5rem">
+    <a class="btn" href="/report/{{ sub.ref }}.pdf">Download the PDF</a>
+    <a class="btn ghost" href="/report/{{ sub.ref }}" style="margin-left:.5rem">Read it here</a>
+  </p>
+</div>
+
+<div class="card">
+  <h2>The short version</h2>
+  <p><b>Does the law apply to you?</b> {{ applies.verdict }}</p>
+  {% if position %}<p><b>Your position.</b> {{ position.label }}.</p>{% endif %}
+  {% if bases %}<p>{{ basis_headline }}</p>{% endif %}
+  <p class="hint">The full report goes through each of these properly, including what
+  you are allowed to rely on for each thing you do with people's information.</p>
+</div>
+
+<div class="upfront">
+  <b>A reminder</b>
+  This report is general information, not legal advice. It works only from the answers
+  you gave. It cannot see your systems, contracts or paperwork. Nothing in it creates a
+  lawyer and client relationship.
+</div>
+
+{% if firm_contact %}
+<div class="card">
+  <h2>If you want someone to look at this properly</h2>
+  <p>{{ firm_contact }}</p>
+</div>
+{% endif %}
+
+<div class="foot"><a href="/">Start again</a></div>
+</div>
+</body>
+</html>

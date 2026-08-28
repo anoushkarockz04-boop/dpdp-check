@@ -1,0 +1,109 @@
+/* =====================================================================
+   DPDP Self-Check — public form
+   Fresh palette for this deliverable: deep ink navy, warm paper, clay
+   accent. System fonts only, so it renders identically offline and adds
+   no third-party request to the firm's website.
+   ===================================================================== */
+
+:root {
+  --ink:        #16202B;
+  --ink-mid:    #38455A;
+  --ink-soft:   #5C6675;
+  --paper:      #FAF7F2;
+  --card:       #FFFFFF;
+  --sand:       #F1ECE3;
+  --clay:       #B5674A;
+  --clay-soft:  #F5E7E0;
+  --rule:       #DED7CB;
+  --rule-soft:  #EDE8DF;
+
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans:  "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: var(--sans); font-size: 17px; line-height: 1.6;
+}
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.25; margin: 0 0 .4em; }
+h1 { font-size: 2.1rem; letter-spacing: -.015em; }
+h2 { font-size: 1.35rem; }
+p { margin: 0 0 .9em; }
+a { color: var(--clay); }
+
+.masthead {
+  background: var(--ink); color: #fff; padding: 1rem 1.5rem;
+  font-family: var(--serif); font-size: 1.05rem;
+}
+.wrap { max-width: 760px; margin: 0 auto; padding: 2.5rem 1.5rem 6rem; }
+
+.lede { font-size: 1.12rem; color: var(--ink-mid); }
+
+.upfront {
+  background: var(--sand); border-left: 4px solid var(--clay);
+  padding: 1rem 1.2rem; margin: 1.5rem 0 2.5rem; font-size: .96rem;
+}
+.upfront b { display: block; margin-bottom: .3rem; }
+
+fieldset { border: 0; padding: 0; margin: 0 0 2.25rem; }
+legend { padding: 0; }
+
+.qhead { display: flex; gap: .85rem; align-items: baseline; margin-bottom: .35rem; }
+.qnum {
+  font-family: var(--serif); font-size: 1.5rem; color: var(--clay);
+  line-height: 1; min-width: 1.6rem;
+}
+.qtitle { font-family: var(--serif); font-size: 1.28rem; font-weight: 600; }
+.qhelp { color: var(--ink-soft); font-size: .93rem; margin: 0 0 .9rem 2.45rem; }
+.qbody { margin-left: 2.45rem; }
+
+.opt { display: block; margin-bottom: .5rem; }
+.opt input { position: absolute; opacity: 0; }
+.opt span {
+  display: block; border: 1px solid var(--rule); background: var(--card);
+  padding: .7rem .9rem; cursor: pointer; font-size: .97rem;
+}
+.opt span em { display: block; font-style: normal; color: var(--ink-soft); font-size: .87rem; margin-top: .2rem; }
+.opt span:hover { border-color: var(--ink-mid); }
+.opt input:checked + span { border-color: var(--ink); background: var(--ink); color: #fff; }
+.opt input:checked + span em { color: #C6CEDA; }
+.opt input:focus-visible + span { outline: 2px solid var(--clay); outline-offset: 2px; }
+
+.intake { background: var(--card); border: 1px solid var(--rule); padding: 1.4rem 1.5rem; margin-bottom: 2.5rem; }
+.field { margin-bottom: 1rem; }
+label.lab { display: block; font-size: .85rem; font-weight: 600; color: var(--ink-mid); margin-bottom: .25rem; }
+input[type=text], input[type=email] {
+  width: 100%; font: inherit; font-size: .97rem; padding: .55rem .7rem;
+  border: 1px solid var(--rule); background: #fff; color: var(--ink);
+}
+input:focus { outline: 2px solid var(--clay); outline-offset: 1px; }
+.hint { font-size: .85rem; color: var(--ink-soft); margin-top: .25rem; }
+
+.btn {
+  font: inherit; font-weight: 600; font-size: 1rem; padding: .8rem 1.8rem;
+  background: var(--clay); color: #fff; border: 0; cursor: pointer; text-decoration: none;
+  display: inline-block;
+}
+.btn:hover { background: #9C5539; }
+.btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
+
+.done { text-align: center; padding: 2rem 0 1rem; }
+.done .tick { font-size: 2.6rem; color: var(--clay); font-family: var(--serif); }
+.card { background: var(--card); border: 1px solid var(--rule); padding: 1.4rem 1.6rem; margin-bottom: 1rem; }
+
+table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+th { background: var(--ink); color: #fff; text-align: left; padding: .5rem .7rem; font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; }
+td { padding: .55rem .7rem; border-bottom: 1px solid var(--rule-soft); }
+tbody tr:nth-child(even) td { background: #FCFAF7; }
+
+.foot { margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid var(--rule); font-size: .85rem; color: var(--ink-soft); }
+
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  .wrap { padding: 1.5rem 1rem 4rem; }
+  .qhelp, .qbody { margin-left: 0; }
+  h1 { font-size: 1.7rem; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

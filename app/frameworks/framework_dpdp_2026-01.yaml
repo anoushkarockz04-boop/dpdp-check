@@ -1,0 +1,142 @@
+# =====================================================================
+# LEGAL FRAMEWORK MAP  --  version 2026-01
+# =====================================================================
+# This file is the citation layer. Nothing in the application code
+# hard-codes a section or rule number: every citation shown in the
+# report is resolved from this file at render time.
+#
+# When the law changes, add a NEW version of this file (e.g.
+# framework_dpdp_2026-07.yaml) and bump the version in settings.
+# Old assessments keep pointing at the version they were run under, so
+# a report generated last year still reproduces exactly.
+#
+# EDITED BY LAWYERS. No Python knowledge needed.
+# =====================================================================
+
+framework_version: "2026-01"
+compiled_on: "2026-08-23"
+
+instruments:
+
+  act:
+    short: "DPDP Act, 2023"
+    long: "Digital Personal Data Protection Act, 2023 (22 of 2023)"
+    source: "https://www.indiacode.nic.in/handle/123456789/2029"
+    provisions:
+      s4:   "Section 4 — Grounds for processing personal data"
+      s5:   "Section 5 — Notice"
+      s6:   "Section 6 — Consent"
+      s7:   "Section 7 — Certain legitimate uses"
+      s8_1: "Section 8(1) — Data Fiduciary responsible for compliance, including for processing by a Data Processor on its behalf"
+      s8_2: "Section 8(2) — Data Processor may be engaged only under a valid contract"
+      s8_3: "Section 8(3) — Accuracy and completeness where data is used for a decision affecting the Data Principal or is disclosed to another Data Fiduciary"
+      s8_4: "Section 8(4) — Appropriate technical and organisational measures"
+      s8_5: "Section 8(5) — Reasonable security safeguards to prevent personal data breach"
+      s8_6: "Section 8(6) — Intimation of personal data breach to the Board and to each affected Data Principal"
+      s8_7: "Section 8(7) — Erasure on withdrawal of consent or once the specified purpose is no longer served"
+      s8_8: "Section 8(8) — Publication of business contact information of the Data Protection Officer or responsible person"
+      s8_9: "Section 8(9) — Effective grievance redressal mechanism"
+      s9:   "Section 9 — Processing of personal data of children"
+      s9_1: "Section 9(1) — Verifiable consent of the parent or lawful guardian before processing a child's personal data"
+      s9_2: "Section 9(2) — No processing likely to cause any detrimental effect on the well-being of a child"
+      s9_3: "Section 9(3) — No tracking, behavioural monitoring or targeted advertising directed at children"
+      s10:  "Section 10 — Additional obligations of Significant Data Fiduciary"
+      s10_2a: "Section 10(2)(a) — Appointment of a Data Protection Officer based in India"
+      s10_2b: "Section 10(2)(b) — Appointment of an independent data auditor"
+      s10_2c: "Section 10(2)(c) — Periodic Data Protection Impact Assessment, periodic audit, and other prescribed measures"
+      s11:  "Section 11 — Right to access information about personal data"
+      s12:  "Section 12 — Right to correction and erasure of personal data"
+      s13:  "Section 13 — Right of grievance redressal"
+      s14:  "Section 14 — Right to nominate"
+      s16:  "Section 16 — Processing of personal data outside India"
+      s17:  "Section 17 — Exemptions"
+      sch:  "The Schedule — Monetary penalties"
+
+  rules:
+    short: "DPDP Rules, 2025"
+    long: "Digital Personal Data Protection Rules, 2025, G.S.R. 846(E), notified 13 November 2025"
+    source: "https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf"
+    provisions:
+      r3:     "Rule 3 — Notice given by Data Fiduciary to Data Principal"
+      r3a:    "Rule 3(a) — Notice presented and understandable independently of any other information"
+      r3b:    "Rule 3(b) — Clear and plain language; itemised description of the personal data; specified purpose and specific description of goods or services"
+      r3c:    "Rule 3(c) — Communication link and other means to withdraw consent (with comparable ease), exercise rights, and complain to the Board"
+      r4:     "Rule 4 — Registration and obligations of Consent Manager"
+      r5:     "Rule 5 — Processing for provision or issue of subsidy, benefit, service, certificate, licence or permit by the State"
+      r6:     "Rule 6 — Reasonable security safeguards"
+      r6_1a:  "Rule 6(1)(a) — Encryption, obfuscation, masking or virtual tokens"
+      r6_1b:  "Rule 6(1)(b) — Measures to control access to computer resources"
+      r6_1c:  "Rule 6(1)(c) — Visibility on access through logs, monitoring and review"
+      r6_1d:  "Rule 6(1)(d) — Reasonable measures for continued processing, such as data backups"
+      r6_1e:  "Rule 6(1)(e) — Retention of logs and personal data for one year"
+      r6_1f:  "Rule 6(1)(f) — Security provisions in the contract with the Data Processor"
+      r6_1g:  "Rule 6(1)(g) — Technical and organisational measures for effective observance of safeguards"
+      r7:     "Rule 7 — Intimation of personal data breach"
+      r7_1:   "Rule 7(1) — Intimation to each affected Data Principal, without delay, with the prescribed contents"
+      r7_2:   "Rule 7(2) — Intimation to the Board without delay, and detailed report within seventy-two hours"
+      r8:     "Rule 8 — Time period for specified purpose to be deemed as no longer being served"
+      r8_1:   "Rule 8(1) — Erasure by specified classes of Data Fiduciary after the Third Schedule period"
+      r8_2:   "Rule 8(2) — Intimation to the Data Principal at least forty-eight hours before erasure"
+      r8_3:   "Rule 8(3) — Retention of personal data, traffic data and logs for a minimum of one year"
+      r9:     "Rule 9 — Contact information of person to answer questions about processing"
+      r10:    "Rule 10 — Verifiable consent for processing of personal data of a child"
+      r11:    "Rule 11 — Verifiable consent for a person with disability who has a lawful guardian"
+      r12:    "Rule 12 — Exemptions from certain obligations for processing a child's personal data"
+      r13:    "Rule 13 — Additional obligations of Significant Data Fiduciary"
+      r13_1:  "Rule 13(1) — Data Protection Impact Assessment and audit once in every period of twelve months"
+      r13_2:  "Rule 13(2) — Report of significant observations to be furnished to the Board"
+      r13_3:  "Rule 13(3) — Due diligence that algorithmic software does not pose a risk to Data Principals' rights"
+      r13_4:  "Rule 13(4) — Restriction on transfer of specified personal data and related traffic data outside India"
+      r14:    "Rule 14 — Rights of Data Principals"
+      r14_1:  "Rule 14(1) — Publication of the means and particulars for making a rights request"
+      r14_3:  "Rule 14(3) — Grievance redressal within a period not exceeding ninety days"
+      r14_4:  "Rule 14(4) — Nomination of one or more individuals"
+      r15:    "Rule 15 — Transfer of personal data outside the territory of India"
+      r16:    "Rule 16 — Exemption for research, archiving or statistical purposes"
+      sch1:   "First Schedule — Conditions for registration and obligations of Consent Managers"
+      sch2:   "Second Schedule — Standards for processing under section 7(b) and section 17(2)(b)"
+      sch3:   "Third Schedule — Classes of Data Fiduciary and erasure time periods"
+      sch4:   "Fourth Schedule — Classes and purposes exempt from section 9(1) and 9(3)"
+      sch7:   "Seventh Schedule — Purposes for calling for information; log retention purposes"
+
+# ---------------------------------------------------------------------
+# Commencement. Rule 1(2)-(4) of the DPDP Rules, 2025.
+# The report prints this so the client can see what is already live and
+# what is still on the clock.
+# ---------------------------------------------------------------------
+commencement:
+  - date: "2025-11-13"
+    label: "In force on publication"
+    covers: "Rules 1, 2 and 17 to 21 (definitions and the Data Protection Board)"
+  - date: "2026-11-13"
+    label: "In force one year after publication"
+    covers: "Rule 4 (registration and obligations of Consent Managers)"
+  - date: "2027-05-13"
+    label: "In force eighteen months after publication"
+    covers: "Rules 3, 5 to 16, 22 and 23 (notice, security safeguards, breach intimation, retention and erasure, children's data, SDF obligations, Data Principal rights, cross-border transfer)"
+
+# ---------------------------------------------------------------------
+# Third Schedule thresholds. Used by the engine to flag the three-year
+# erasure obligation. Read from here, never hard-coded.
+# ---------------------------------------------------------------------
+third_schedule:
+  - class: "E-commerce entity"
+    threshold: "Not less than two crore registered users in India"
+    period: "Three years from the date the Data Principal last approached the Data Fiduciary"
+  - class: "Online gaming intermediary"
+    threshold: "Not less than fifty lakh registered users in India"
+    period: "Three years from the date the Data Principal last approached the Data Fiduciary"
+  - class: "Social media intermediary"
+    threshold: "Not less than two crore registered users in India"
+    period: "Three years from the date the Data Principal last approached the Data Fiduciary"
+
+# ---------------------------------------------------------------------
+# Penalties. The Schedule to the Act. Shown in the report only as
+# context for severity, never as a prediction of what the Board will do.
+# ---------------------------------------------------------------------
+penalties:
+  s8_5: "Up to INR 250 crore — failure to take reasonable security safeguards"
+  s8_6: "Up to INR 200 crore — failure to intimate a personal data breach"
+  s9:   "Up to INR 200 crore — breach of the additional obligations for children"
+  s10:  "Up to INR 150 crore — breach of the additional obligations of a Significant Data Fiduciary"
+  other: "Up to INR 50 crore — breach of any other provision of the Act or Rules"

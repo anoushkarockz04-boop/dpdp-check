@@ -1,0 +1,12 @@
+services:
+  dpdp:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      # The database and every client's answers live here, on your disk.
+      - ./data:/srv/data
+      # Mounting the frameworks folder lets a lawyer edit the legal logic
+      # without rebuilding the image. Restart the container to pick up edits.
+      - ./app/frameworks:/srv/app/frameworks:ro
+    restart: unless-stopped

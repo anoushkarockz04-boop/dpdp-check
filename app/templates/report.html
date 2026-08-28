@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+{#  ===================================================================
+    THE REPORT
+    Written for a business owner, not a lawyer. Rules for editing:
+      - No section numbers in the body. Citations sit in .src lines.
+      - No scores, grades, percentages or traffic lights anywhere.
+      - Short sentences. "You", not "the organisation".
+    Target length is 10 to 15 pages. Sections drop out when empty.
+    =================================================================== #}
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DPDP Self-Check — {{ sub.org_name }}</title>
+{% if report_css %}<style>{{ report_css }}</style>{% else %}<link rel="stylesheet" href="/static/report.css">{% endif %}
+</head>
+<body>
+
+<div class="cover">
+  <span class="doctitle">{{ sub.org_name }} — DPDP Self-Check</span>
+  <span class="confmark">General information, not legal advice</span>
+  <div class="by">Prepared by {{ firm_name }}</div>
+  <div class="rule"></div>
+  <h1>India's data protection law<br>and your organisation</h1>
+  <div class="sub">A plain-language self-check</div>
+  <dl>
+    <div><dt>Prepared for</dt><dd>{{ sub.org_name }}</dd></div>
+    {% if sub.sector %}<div><dt>What you do</dt><dd>{{ sub.sector }}</dd></div>{% endif %}
+    <div><dt>Date</dt><dd>{{ generated_on }}</dd></div>
+    <div><dt>Reference</dt><dd>{{ sub.ref }}</dd></div>
+  </dl>
+  <div class="stamp">
+    <b>This is not legal advice</b>
+    This report is general information. It is built from the answers you gave and
+    nothing else. It has not been reviewed by a lawyer, it cannot see your systems,
+    contracts or paperwork, and it does not know about anything you did not mention.
+    Using it does not create a lawyer and client relationship. Do not act on it without
+    advice about your own situation.
+  </div>
+</div>
+
+<div class="sheet">
+
+{# ---------------------------------------------------- 1. Does it apply #}
+<section>
+  <h2><span class="n">1</span>Does this law apply to you?</h2>
+  <div class="verdict">{{ applies.verdict }}</div>
+  {% for para in applies.body.split("\n\n") %}<p>{{ para }}</p>{% endfor %}
+  <p class="src">Where this comes from: Sections 2 and 3, Digital Personal Data Protection Act, 2023</p>
+
+  {% if not applies.continues %}
+  <div class="box">
+    <h4>Nothing further in this report applies to you today</h4>
+    <p>Because the law does not appear to reach what you do, the rest of the
+    assessment stops here. That position depends entirely on the facts staying as you
+    described them. It is worth running this again if you change how you operate, or
+    once a year regardless.</p>
+  </div>
+  {% endif %}
+</section>
+
+{% if applies.continues %}
+
+{# ---------------------------------------------------- 2. Your position #}
+<section>
+  <h2><span class="n">2</span>Where you stand</h2>
+  <div class="verdict">{{ position.label }}</div>
+  {% for para in position.body.split("\n\n") %}<p>{{ para }}</p>{% endfor %}
+  <p class="src">Where this comes from: Section 8, Digital Personal Data Protection Act, 2023</p>
+</section>
+
+{# ------------------------------------- 3. What you are allowed to rely on #}
+<section class="pbreak">
+  <h2><span class="n">3</span>What you are allowed to rely on</h2>
+  <p class="intro">This is the part most organisations get wrong, so it is worth
+  reading slowly.</p>
+
+  <div class="keypoint">
+    <h4>Indian law gives you two routes, and only two</h4>
+    <p>Either the person agreed, or what you are doing falls into one of nine
+    specific situations the law lists by name. Employing people is one. Handing
+    information to a court is another. Medical emergencies are another.</p>
+    <p>There is no general route that says you may use information because you have a
+    good business reason for it. There is no route that says you may use it because you
+    need it to perform a contract. Both of those exist in European law. Neither exists
+    here.</p>
+    <p>If you have built your thinking on European rules, or on advice written for
+    them, this single difference is likely to be the biggest gap in your position.</p>
+    <p class="src">Where this comes from: Sections 4, 6 and 7, Digital Personal Data Protection Act, 2023</p>
+  </div>
+
+  <p class="lead">{{ basis_headline }}</p>
+
+  {% for b in bases %}
+  <div class="basis {{ 'alert' if b.flag == 'no_route' else ('watch' if b.flag else '') }}">
+    <div class="what">{{ b.label }}</div>
+    <div class="row">
+      <div class="k">What you would be standing on</div>
+      <div class="v"><b>{{ b.route_name }}</b><br><span class="grey">{{ b.route_plain }}</span></div>
+    </div>
+    <div class="row">
+      <div class="k">Does it hold?</div>
+      <div class="v">{{ b.verdict }}</div>
+    </div>
+    {% if b.consent_note %}
+    <div class="row">
+      <div class="k">On agreement</div>
+      <div class="v">{{ b.consent_note }}</div>
+    </div>
+    {% endif %}
+    {% if b.watch %}
+    <div class="row">
+      <div class="k">Worth watching</div>
+      <div class="v">{{ b.watch }}</div>
+    </div>
+    {% endif %}
+    {% if b.source %}<p class="src">{{ b.source }}</p>{% endif %}
+  </div>
+  {% endfor %}
+
+  {% if not bases %}
+  <p>You did not tell us what you use people's information for, so this section could
+  not be completed. Running the questionnaire again and answering question 5 will fill
+  it in.</p>
+  {% endif %}
+</section>
+
+{# ---------------------------------------------------- 4. Notes #}
+{% if notes %}
+<section class="pbreak">
+  <h2><span class="n">4</span>Things worth looking at</h2>
+  <p class="intro">Each of these comes from a specific answer you gave.</p>
+  {% for note in notes %}
+  <div class="note">
+    <h4>{{ note.heading }}</h4>
+    <p>{{ " ".join(note.body.split()) }}</p>
+    {% if note.source %}<p class="src">Where this comes from: {{ note.source }}</p>{% endif %}
+  </div>
+  {% endfor %}
+</section>
+{% endif %}
+
+{# ---------------------------------------------------- 5. What to do next #}
+{% if steps %}
+<section class="pbreak">
+  <h2><span class="n">5</span>Where to start</h2>
+  <p class="intro">Roughly in order. The first item is usually the one that matters
+  most, because the ones underneath it depend on it being sorted out.</p>
+  {% for title, body in steps %}
+  <div class="step">
+    <div class="sn">{{ loop.index }}</div>
+    <div class="sb"><h4>{{ title }}</h4><p>{{ body }}</p></div>
+  </div>
+  {% endfor %}
+</section>
+{% endif %}
+
+{% endif %}{# applies.continues #}
+
+{# ---------------------------------------------------- What you told us #}
+<section class="pbreak">
+  <h2><span class="n">&#8226;</span>What you told us</h2>
+  <p class="intro">Everything above is built from these answers. If any of them is
+  wrong, the report is wrong with it.</p>
+  <table>
+    <thead><tr><th style="width:52%">Question</th><th>Your answer</th></tr></thead>
+    <tbody>
+    {% for q in spec.questions %}
+      {% set given = answers.get(q.id) %}
+      <tr>
+        <td>{{ q.number }}. {{ q.title }}</td>
+        <td>
+          {%- if given is string and given -%}
+            {%- for o in q.options %}{% if o.value == given %}{{ o.label }}{% endif %}{% endfor -%}
+          {%- elif given -%}
+            {%- for v in given %}{% for o in q.options %}{% if o.value == v %}{{ o.label }}{% if not loop.last %}{% endif %}<br>{% endif %}{% endfor %}{% endfor -%}
+          {%- else -%}<span class="grey">Not answered</span>{%- endif -%}
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+{# ---------------------------------------------------- Timing and closing #}
+<section>
+  <h2><span class="n">&#8226;</span>How much time you have</h2>
+  <table class="tight">
+    <thead><tr><th style="width:32mm">From</th><th>What starts applying</th></tr></thead>
+    <tbody>
+      <tr><td>13 November 2025</td><td>The definitions, and the setting up of the regulator. Already in force.</td></tr>
+      <tr><td>13 November 2026</td><td>The rules about consent managers.</td></tr>
+      <tr><td>13 May 2027</td><td>Almost everything that affects day-to-day operations: notices, agreement, security, breach reporting, deletion, children's information, people's rights, and sending information outside India.</td></tr>
+    </tbody>
+  </table>
+  <p>There is time. The work that takes longest is usually the work nobody has started:
+  finding out where information actually sits, and getting supplier contracts changed.
+  Neither is quick, and neither can be done in the last month.</p>
+  <p class="src">Where this comes from: Rule 1, Digital Personal Data Protection Rules, 2025</p>
+</section>
+
+<section class="closing">
+  <h2><span class="n">&#8226;</span>Please read this part</h2>
+  <div class="box">
+    <h4>This report is not legal advice</h4>
+    <p>It is general information produced automatically from a short questionnaire. It
+    has not been reviewed by a lawyer before being sent to you.</p>
+    <p>It works only from the answers you gave. It has not seen your systems, your
+    contracts, your privacy notice or your records. It does not know about anything you
+    did not mention, and a short questionnaire cannot cover everything that matters.</p>
+    <p>Nothing here creates a relationship between you and {{ firm_name }} as lawyer
+    and client. Nothing here should be acted on, or not acted on, without advice about
+    your own circumstances. Where this report says something appears settled, that
+    reflects what you told us, not a conclusion that you are compliant.</p>
+    <p>The law referred to is the Digital Personal Data Protection Act, 2023 and the
+    Digital Personal Data Protection Rules, 2025. Other laws may apply to you as well,
+    including rules from sector regulators, and those are outside what this covers.</p>
+  </div>
+  {% if firm_contact %}
+  <div class="contact">
+    <h4>If you want someone to look at this properly</h4>
+    <p>{{ firm_contact }}</p>
+  </div>
+  {% endif %}
+</section>
+
+<p class="tail">{{ sub.org_name }} &middot; {{ sub.ref }} &middot; {{ generated_on }} &middot;
+General information, not legal advice</p>
+
+</div>
+</body>
+</html>

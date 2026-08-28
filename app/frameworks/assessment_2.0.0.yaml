@@ -1,0 +1,401 @@
+# =====================================================================
+# DPDP SELF-CHECK  --  version 2.0.0
+# =====================================================================
+# This is a public-facing questionnaire. The person filling it in runs a
+# business. They are not a lawyer and may never have read the Act.
+#
+# Rules for anything written in this file:
+#   - No section numbers in the question text. Citations go in `source`,
+#     which prints small and grey at the foot of a block.
+#   - No words like "processing", "fiduciary", "data principal",
+#     "material means" in anything the visitor reads.
+#   - Short sentences. Second person. "You", not "the organisation".
+#
+# Ten questions. That cap is deliberate: past ten, people abandon the form.
+# Depth comes from multi-select inside a question, not from more questions.
+# =====================================================================
+
+version: "2.0.0"
+
+intake:
+  - {id: org_name,  label: "Organisation name", type: text, required: true}
+  - {id: your_name, label: "Your name", type: text, required: true}
+  - {id: email,     label: "Email", type: email, required: true,
+     help: "We send the report here. We do not share your answers with anyone else."}
+  - {id: sector,    label: "What does your organisation do?", type: text,
+     placeholder: "Online retail, clinic, software, logistics, school"}
+
+# ---------------------------------------------------------------------
+# THE TEN QUESTIONS
+# ---------------------------------------------------------------------
+questions:
+
+  - id: q1
+    number: 1
+    title: "Where are the people whose information you handle?"
+    help: "Customers, users, patients, students, job applicants, anyone."
+    type: single
+    options:
+      - {value: in_india,      label: "In India"}
+      - {value: serve_india,   label: "Outside India, but we sell to or serve people in India"}
+      - {value: target_india,  label: "Outside India, and we advertise to India, price in rupees, or deliver to India"}
+      - {value: not_india,     label: "Outside India only. We do not sell to or advertise to anyone in India"}
+    source: "Section 3, DPDP Act, 2023"
+
+  - id: q2
+    number: 2
+    title: "Is any of it stored on a computer, phone, or online service?"
+    help: "This includes spreadsheets, email, WhatsApp, accounting software, cloud storage, and your website."
+    type: single
+    options:
+      - {value: digital,     label: "Yes"}
+      - {value: paper_only,  label: "No. Everything is on paper and never gets typed up or scanned"}
+      - {value: anonymised,  label: "We strip out names and anything else that could identify a person before we store it"}
+    source: "Sections 2 and 3, DPDP Act, 2023"
+
+  - id: q3
+    number: 3
+    title: "Who decides what gets collected, and why?"
+    type: single
+    options:
+      - {value: we_decide,   label: "We do"}
+      - {value: client_dec,  label: "A client decides, and we only follow their written instructions"}
+      - {value: both,        label: "Both, depending on the work"}
+    source: "Sections 2 and 8, DPDP Act, 2023"
+
+  - id: q4
+    number: 4
+    title: "How does the information reach you?"
+    help: "Tick everything that applies."
+    type: multi
+    options:
+      - {value: given_directly, label: "People type it in or hand it over themselves"}
+      - {value: observed,       label: "We pick it up automatically as people use our site or app",
+         detail: "Cookies, device details, location, what they click, how long they stay"}
+      - {value: bought,         label: "We buy it, or another company sends it to us"}
+      - {value: public_source,  label: "We take it from public sources",
+         detail: "Company registries, public social media profiles, published directories"}
+      - {value: from_staff,     label: "Our own staff give it to us as part of their job"}
+    source: "Sections 6 and 7, DPDP Act, 2023"
+
+  # This is the question that does the real work. What someone USES the
+  # information for is what decides whether they have anything to stand on.
+  - id: q5
+    number: 5
+    title: "What do you actually use it for?"
+    help: "Tick everything that applies. Be honest here, it changes the answer more than any other question."
+    type: multi
+    options:
+      - {value: deliver,     label: "Delivering the thing the person asked us for",
+         detail: "Fulfilling an order, running an account, answering a query"}
+      - {value: marketing,   label: "Marketing, offers, newsletters, or ads"}
+      - {value: profiling,   label: "Scoring, ranking, or building a picture of someone",
+         detail: "Credit decisions, risk scores, recommendations, targeted content"}
+      - {value: sharing,     label: "Passing it to other companies, or selling it"}
+      - {value: staff_admin, label: "Running our own workforce",
+         detail: "Payroll, attendance, performance, keeping company information safe"}
+      - {value: legal_demand,label: "Handing it over because a court or a government body requires it"}
+      - {value: medical,     label: "Medical treatment, or an emergency involving someone's health"}
+      - {value: improve,     label: "Improving the product, analytics, or research"}
+    source: "Sections 4, 6 and 7, DPDP Act, 2023"
+
+  - id: q6
+    number: 6
+    title: "Before you collect anything, what does the person see?"
+    type: single
+    options:
+      - {value: standalone,  label: "A separate privacy notice, and a tick box or button they have to press",
+         detail: "The notice stands on its own. It is not part of the terms and conditions."}
+      - {value: in_terms,    label: "A privacy section inside our terms and conditions, which they accept to continue"}
+      - {value: link_only,   label: "A link at the bottom of the page"}
+      - {value: nothing,     label: "Nothing specific"}
+    source: "Sections 5 and 6, DPDP Act, 2023; Rule 3, DPDP Rules, 2025"
+
+  - id: q7
+    number: 7
+    title: "If someone changes their mind, what can they do?"
+    type: single
+    options:
+      - {value: self_serve,  label: "Turn it off themselves, in the same place they agreed",
+         detail: "A setting in the account or app"}
+      - {value: manual,      label: "Email or call us, and we do it by hand"}
+      - {value: none,        label: "Nothing. There is no way to undo it"}
+      - {value: unsure,      label: "Not sure"}
+    source: "Section 6, DPDP Act, 2023; Rule 3, DPDP Rules, 2025"
+
+  - id: q8
+    number: 8
+    title: "Could anyone under 18 be using your service?"
+    help: "This applies even if your service is not aimed at children."
+    type: single
+    options:
+      - {value: yes_deliberate, label: "Yes, we serve people under 18 on purpose"}
+      - {value: maybe,          label: "Possibly. We do not check anyone's age"}
+      - {value: no_verified,    label: "No, and we check age at sign-up"}
+      - {value: no_b2b,         label: "No. We only deal with other businesses"}
+    source: "Section 9, DPDP Act, 2023; Rules 10 and 11, DPDP Rules, 2025"
+
+  - id: q9
+    number: 9
+    title: "Does any of it leave India?"
+    help: "Cloud servers abroad, a parent company overseas, a support team in another country, or a software tool hosted outside India all count."
+    type: single
+    options:
+      - {value: yes_leaves, label: "Yes"}
+      - {value: no_stays,   label: "No. Everything stays on servers in India and is only accessed from India"}
+      - {value: unsure,     label: "Not sure"}
+    source: "Section 16, DPDP Act, 2023; Rule 15, DPDP Rules, 2025"
+
+  - id: q10
+    number: 10
+    title: "Does anyone outside your organisation handle this information for you?"
+    help: "Cloud hosting, payroll, email and marketing tools, call centres, IT support, accountants, delivery partners."
+    type: single
+    options:
+      - {value: yes_contracts,   label: "Yes, and every one of them has a signed contract covering how they handle it"}
+      - {value: yes_some,        label: "Yes, but not all of them have a contract that covers it"}
+      - {value: yes_no_contract, label: "Yes, and we have not put contracts in place for this"}
+      - {value: none,            label: "No. Everything stays in-house"}
+    source: "Section 8, DPDP Act, 2023; Rule 6, DPDP Rules, 2025"
+
+# ---------------------------------------------------------------------
+# LAWFUL BASIS
+#
+# The heart of the report. Indian law is narrower than most people expect
+# and much narrower than the GDPR, so the useful output is not "do you
+# have a basis" but "here is the only thing you could be standing on, and
+# here is whether it holds".
+#
+# The law gives exactly two routes. Consent, or one of nine narrow
+# situations the Act lists by name. There is no "we have a good business
+# reason" route and no "we need it for the contract" route. Those exist
+# in Europe. They do not exist here. That single point is the most
+# valuable thing this report tells most readers.
+# ---------------------------------------------------------------------
+
+routes:
+  consent:
+    name: "Their agreement"
+    plain: >
+      The person actively agreed, after being told what you would collect and
+      what for. Agreement has to be a deliberate act, like ticking an empty
+      box. It has to be specific to each purpose. And they have to be able to
+      take it back later as easily as they gave it.
+    source: "Section 6, DPDP Act, 2023"
+
+  s7a:
+    name: "They handed it over for that exact purpose"
+    plain: >
+      Someone gives you information for an obvious reason and has not said
+      they object. A customer gives a phone number so you can call about a
+      delivery. This route is narrower than it sounds. It only covers the
+      reason they handed it over. The moment you use it for something else,
+      like marketing, you are outside it.
+    source: "Section 7(a), DPDP Act, 2023"
+
+  s7i:
+    name: "Employing people"
+    plain: >
+      Running your own workforce. Payroll, attendance, performance, and
+      protecting the company from loss, including keeping trade secrets and
+      confidential information safe.
+    source: "Section 7(i), DPDP Act, 2023"
+
+  s7_state:
+    name: "The law required it"
+    plain: >
+      A court order, or a legal duty to hand information to a government
+      body. This covers being required to give information. It does not cover
+      keeping information because a law says you must retain records, and it
+      does not cover anything you chose to do.
+    source: "Sections 7(d) and 7(e), DPDP Act, 2023"
+
+  s7_health:
+    name: "A medical emergency or a public health situation"
+    plain: >
+      Treating someone in a medical emergency, or acting during an epidemic,
+      an outbreak, a disaster, or a breakdown of public order.
+    source: "Sections 7(f), 7(g) and 7(h), DPDP Act, 2023"
+
+  none:
+    name: "Nothing available"
+    plain: >
+      Indian law does not offer a route for this combination. There is no
+      general business-interest route to fall back on.
+
+# For each thing you might do with information, what you would be standing on.
+basis_map:
+
+  - use: deliver
+    label: "Delivering what the person asked for"
+    route: s7a
+    route_if_observed: consent
+    verdict: >
+      Where the person handed the information over themselves for this exact
+      reason, you are on reasonably solid ground without needing a separate
+      agreement. Keep it to that reason only.
+    verdict_alt: >
+      Some of this information is picked up automatically rather than handed
+      over. Automatically collected information is not covered by the
+      handed-it-over route, because nobody handed it to you. For that part you
+      need agreement.
+    watch: "The moment this information gets used for anything else, this route stops covering it."
+
+  - use: marketing
+    label: "Marketing, offers, newsletters and ads"
+    route: consent
+    route_if_bought: none
+    verdict: >
+      Marketing needs agreement. Specific agreement, separate from agreeing to
+      your terms, and separate from agreeing to anything else. There is no
+      business-interest route to marketing under Indian law.
+    verdict_alt: >
+      You are marketing to people whose details you bought or received from
+      another company. Those people never agreed with you to anything. There is
+      no route in Indian law that covers this. This is the most exposed item in
+      your assessment and it is worth dealing with first.
+    watch: "Bundling marketing consent into the sign-up flow does not count. It has to be a separate choice the person can decline and still use your service."
+
+  - use: profiling
+    label: "Scoring, ranking, and building a picture of someone"
+    route: consent
+    verdict: >
+      This needs agreement, and the agreement has to say plainly that this is
+      what you are doing. A notice that says you use information to improve
+      the experience does not cover scoring someone.
+    watch: "If the score affects what the person gets, whether that is a loan, a price, or a place in a queue, you also have to be able to show the information behind it was accurate and complete."
+
+  - use: sharing
+    label: "Passing information to other companies"
+    route: consent
+    verdict: >
+      Sharing needs agreement, and the notice has to name what is being shared
+      and who with. If someone later asks you who has their information, you
+      have to be able to tell them.
+    watch: "This includes advertising platforms and analytics tools, which most organisations do not think of as sharing."
+
+  - use: staff_admin
+    label: "Running your own workforce"
+    route: s7i
+    verdict: >
+      Employment is one of the situations the law names, so you do not need
+      separate agreement from staff for ordinary workforce administration.
+    watch: "It covers employment purposes and protecting the company from loss. It does not stretch to monitoring staff for unrelated reasons, or to using staff information for anything commercial."
+
+  - use: legal_demand
+    label: "Handing information to a court or a government body"
+    route: s7_state
+    verdict: >
+      Where you are legally required to hand information over, that is covered.
+    watch: "This covers giving information out when required. Holding on to records for years because some other law says so is a separate question, and worth checking against that law rather than assuming."
+
+  - use: medical
+    label: "Medical treatment and emergencies"
+    route: s7_health
+    verdict: >
+      Emergencies, treatment during an outbreak, and helping people during a
+      disaster are all named situations and are covered.
+    watch: "Routine, non-emergency healthcare is not automatically covered by this. It usually runs on agreement."
+
+  - use: improve
+    label: "Improving the product, analytics and research"
+    route: consent
+    verdict: >
+      This needs agreement. It is the item organisations most often assume is
+      covered by something general, and it is not.
+    watch: "If you genuinely strip out everything that could identify a person before you analyse it, the law stops applying to that data. That is worth doing properly, because it takes the whole activity out of scope."
+
+# ---------------------------------------------------------------------
+# ADVISORY NOTES
+#
+# Narrative only. No scores, no grades, no traffic lights. A note either
+# appears or it does not.
+# ---------------------------------------------------------------------
+notes:
+
+  - id: notice_weak
+    when: {q6: [in_terms, link_only, nothing]}
+    heading: "Your privacy notice probably is not doing the job"
+    body: >
+      The rules ask for a notice that a person can read and understand on its
+      own, without opening anything else. A privacy section inside terms and
+      conditions does not meet that, and nor does a link in the footer. The
+      notice also has to list what you collect item by item. Naming a
+      category, like contact details, is not enough. It has to say name,
+      mobile number, email address, and so on.
+    source: "Rule 3, DPDP Rules, 2025"
+
+  - id: withdrawal_hard
+    when: {q7: [manual, none, unsure]}
+    heading: "People need to be able to change their mind as easily as they agreed"
+    body: >
+      The rules use the phrase comparable ease. If someone can agree with one
+      tap, they should be able to withdraw with about one tap. Sending an email
+      and waiting for someone to action it is not comparable. This one is
+      visible to anyone who looks at your app or website, without needing to
+      ask you a single question.
+    source: "Rule 3(c), DPDP Rules, 2025"
+
+  - id: children_unchecked
+    when: {q8: [maybe, yes_deliberate]}
+    heading: "Anyone under 18 changes what you are allowed to do"
+    body: >
+      If people under 18 could be using your service, you need a way to know
+      that, and you need a verified parent or guardian to agree before you go
+      ahead. On top of that, tracking, behavioural monitoring, and targeted
+      advertising are simply not allowed for children. There is no agreement
+      that makes those permitted. Not checking age does not avoid this. It
+      usually makes it harder to show you did anything about it.
+    source: "Section 9, DPDP Act, 2023; Rules 10 and 11, DPDP Rules, 2025"
+
+  - id: cross_border
+    when: {q9: [yes_leaves, unsure]}
+    heading: "Information leaving India"
+    body: >
+      Sending information out of India is currently allowed, but the
+      government can restrict specific countries by notification, and no such
+      notification has been issued yet. The practical problem is not today's
+      rules. It is that if a restriction arrives and you do not know which
+      countries your information sits in, you cannot respond to it. Most
+      organisations underestimate this, because cloud regions and overseas
+      support teams rarely appear on anyone's list.
+    source: "Section 16, DPDP Act, 2023; Rule 15, DPDP Rules, 2025"
+
+  - id: vendors_uncovered
+    when: {q10: [yes_some, yes_no_contract]}
+    heading: "You stay responsible for what your suppliers do"
+    body: >
+      When another company handles information for you, responsibility for it
+      stays with you. That does not shift. The only practical control you have
+      is the contract, and it needs to cover how they secure the information,
+      what happens when there is a breach, and deletion or return when you stop
+      working together. Without a breach clause you can find out about an
+      incident long after the clock has started running on your own reporting
+      obligations.
+    source: "Section 8, DPDP Act, 2023; Rule 6, DPDP Rules, 2025"
+
+  - id: no_processor_contract
+    when: {q3: [client_dec], q10: [none]}
+    heading: "Working on a client's instructions"
+    body: >
+      Where you handle information purely on a client's written instructions,
+      your obligations are narrower and sit mainly around security and
+      following those instructions. That only holds if the instructions
+      actually exist in writing and you stay inside them. If you start making
+      your own decisions about what to collect or what to use it for, you stop
+      being in that narrower position.
+    source: "Section 8, DPDP Act, 2023"
+
+  - id: timeline
+    when: {always: true}
+    heading: "How much time you have"
+    body: >
+      Most of the detailed obligations, covering notices, security, breach
+      reporting, deletion, children's information and sending information
+      abroad, come into force on 13 May 2027. The rules about consent managers
+      arrive on 13 November 2026. The parts already in force are the
+      definitions and the setup of the regulator. So there is time, but the
+      work that takes longest is usually the work nobody has started:
+      finding out where information actually sits, and getting supplier
+      contracts changed.
+    source: "Rule 1, DPDP Rules, 2025"

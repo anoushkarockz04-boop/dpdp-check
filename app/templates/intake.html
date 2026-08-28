@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DPDP Self-Check</title>
+<link rel="stylesheet" href="/static/site.css">
+</head>
+<body>
+<div class="masthead">{{ firm_name }}</div>
+<div class="wrap">
+
+<h1>Does India's data protection law apply to you?</h1>
+<p class="lede">Ten questions. About five minutes. You get a written report you can
+download and keep, covering whether the law reaches your organisation, what you are
+allowed to rely on for each thing you do with people's information, and what to look
+at first.</p>
+
+<div class="upfront">
+  <b>Read this before you start</b>
+  This is a general information tool, not legal advice. It works from what you tell us
+  and nothing else. It cannot see your systems, your contracts, or your paperwork, and
+  it does not know the things you did not mention. Nothing it produces creates a
+  lawyer and client relationship, and you should not act on it without advice about
+  your own situation.
+</div>
+
+<form method="post" action="/check">
+
+  <div class="intake">
+    <h2>About you</h2>
+    {% for f in spec.intake %}
+    <div class="field">
+      <label class="lab" for="{{ f.id }}">{{ f.label }}</label>
+      <input type="{{ f.type if f.type != 'text' else 'text' }}" id="{{ f.id }}"
+             name="{{ f.id }}" {% if f.required %}required{% endif %}
+             {% if f.placeholder %}placeholder="{{ f.placeholder }}"{% endif %}>
+      {% if f.help %}<div class="hint">{{ f.help }}</div>{% endif %}
+    </div>
+    {% endfor %}
+  </div>
+
+  {% for q in spec.questions %}
+  <fieldset>
+    <legend>
+      <div class="qhead">
+        <span class="qnum">{{ q.number }}</span>
+        <span class="qtitle">{{ q.title }}</span>
+      </div>
+    </legend>
+    {% if q.help %}<p class="qhelp">{{ q.help }}</p>{% endif %}
+    <div class="qbody">
+      {% for o in q.options %}
+      <label class="opt">
+        <input type="{{ 'checkbox' if q.type == 'multi' else 'radio' }}"
+               name="{{ q.id }}" value="{{ o.value }}"
+               {% if q.type != 'multi' and loop.first %}required{% endif %}>
+        <span>{{ o.label }}{% if o.detail %}<em>{{ o.detail }}</em>{% endif %}</span>
+      </label>
+      {% endfor %}
+    </div>
+  </fieldset>
+  {% endfor %}
+
+  <button class="btn" type="submit">Get my report</button>
+  <p class="hint" style="margin-top:.8rem">We keep your answers so we can produce the
+  report. We do not share them with anyone outside {{ firm_name }}.</p>
+</form>
+
+<div class="foot">
+  General information only. Not legal advice. No lawyer and client relationship is
+  created by using this tool.
+</div>
+</div>
+</body>
+</html>
