@@ -9,10 +9,6 @@ services:
       - key: DPDP_FIRM_CONTACT
         value: ""
       - key: DPDP_USER
-        generateValue: false
+        sync: false
       - key: DPDP_PASSWORD
-        generateValue: false
-    disk:
-      name: data
-      mountPath: /srv/data
-      sizeGB: 1
+        sync: false
